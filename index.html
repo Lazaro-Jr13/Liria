@@ -2,59 +2,49 @@
 <html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#160d16">
-  <title>Para Liria | Feliz aniversário</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1b1019">
+  <title>Para Liria — Feliz aniversário</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="backdrop" aria-hidden="true"></div>
-  <div class="shade" aria-hidden="true"></div>
-  <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+  <div class="background" aria-hidden="true"></div>
+  <div class="overlay" aria-hidden="true"></div>\n  <div class="heart-rain" id="heartRain" aria-hidden="true"></div>
 
-  <main class="wrap">
+  <main class="page">
     <header class="intro">
-      <div class="overline"><span></span> UMA PEQUENA SURPRESA <span></span></div>
-      <p class="intro-note">Há dias que merecem ser lembrados de uma forma especial.</p>
+      <div class="eyebrow"><span></span> UMA PEQUENA SURPRESA <span></span></div>
+      <p>Há dias que merecem ser lembrados de uma forma especial.</p>
     </header>
 
-    <section class="portrait-area" aria-label="Fotografia da Liria">
-      <div class="portrait-frame">
-        <img src="assets/liria.jpg" alt="Fotografia da Liria" class="portrait">
+    <section class="photo-wrap">
+      <div class="photo-frame">
+        <img src="assets/liria.jpg" alt="Liria" class="photo">
       </div>
-      <span class="photo-star">✧</span>
+      <div class="photo-caption">Liria <span>♡</span></div>
     </section>
 
     <article class="letter">
-      <p class="kicker">PARA TI, LIRIA</p>
-      <h1>Feliz aniversário<span>.</span></h1>
-      <div class="ornament"><i></i> ♡ <i></i></div>
+      <div class="tiny-label">UMA MENSAGEM PARA TI</div>
+      <h1>Feliz aniversário,<br><em>Liria.</em></h1>
+      <div class="divider"><span></span>♡<span></span></div>
 
-      <div class="copy">
+      <div class="message">
         <p>Hoje é o teu dia, e espero que seja daqueles que ficam guardados na memória. Desejo-te muitas alegrias, boas surpresas e motivos sinceros para sorrir. Que os teus sonhos encontrem caminho e que nunca te falte coragem para ir atrás daquilo que desejas.</p>
-
         <p>Dizem que tudo na vida tem uma lógica, mas há pessoas que simplesmente não precisam de explicação para despertar algo especial em nós. Tu és uma dessas pessoas.</p>
-
         <p>Se eu pudesse deixar um pequeno código para este novo ciclo, seria simples: muitas alegrias, zero arrependimentos, infinitas conquistas e uma felicidade que nunca entre em modo de espera.</p>
-
         <p>Aproveita muito o teu dia. E continua a ser essa pessoa que, sem fazer muito, consegue despertar um sorriso em alguém. <span class="heart">♥</span></p>
       </div>
 
-      <div class="signoff">
-        <span class="sign-line"></span>
-        <span>Com carinho</span>
-        <span class="sign-line"></span>
-      </div>
+      <div class="signature"><span></span>Com carinho<span></span></div>
     </article>
 
     <footer>QUE A VIDA TE TRATE COM A MESMA BELEZA QUE TRANSMITES.</footer>
   </main>
 
-  <!-- Música sem botões nem controlos visíveis.
-       Coloque birthday.mp3 na pasta principal do projeto. -->
   <audio id="birthdayMusic" autoplay loop preload="auto">
     <source src="birthday.mp3" type="audio/mpeg">
   </audio>

@@ -1,21 +1,15 @@
-PÁGINA DE ANIVERSÁRIO DA LIRIA
+VERSÃO ROSA COM CHUVA DE CORAÇÕES
 
-A fotografia já está incluída em assets/liria.jpg e aparece duas vezes:
-- em destaque, acima da carta;
-- desfocada no fundo.
+Esta versão mantém a correção de layout:
+- Fotografia centralizada em moldura;
+- Carta à largura do telemóvel;
+- Fotografia desfocada no fundo.
 
-Para adicionar a música:
-1. Obtenha o MP3 de "In Da Club" – 50 Cent por uma fonte autorizada.
-2. Renomeie o ficheiro para birthday.mp3.
-3. Coloque birthday.mp3 ao lado de index.html.
+Novidades:
+- Paleta romântica em tons de rosa;
+- Corações pequenos a cair suavemente pelo ecrã;
+- A animação não bloqueia toques nem leitura.
 
-Estrutura:
-Liria-Aniversario-Deluxe/
-  index.html
-  style.css
-  script.js
-  birthday.mp3  (adicionado por si)
-  assets/
-    liria.jpg
-
-Publique a pasta toda no GitHub Pages. A reprodução automática com som pode ser bloqueada pelo navegador; nesse caso, o script tenta iniciar a música no primeiro toque em qualquer parte da página, sem mostrar botões.
+Para publicar, substitua index.html, style.css e script.js no repositório.
+Mantenha assets/liria.jpg e birthday.mp3 (na raiz).
+O navegador pode bloquear a música automática até ao primeiro toque no ecrã.

@@ -1,34 +1,46 @@
 *{box-sizing:border-box}
-:root{--ivory:#fff8f0;--muted:#e6d6d9;--gold:#d9b982;--rose:#e9b8c6}
-html{min-height:100%;background:#160d16}
-body{margin:0;min-height:100vh;color:var(--ivory);font-family:"DM Sans",sans-serif;background:#160d16;overflow-x:hidden}
-.backdrop{position:fixed;inset:-18px;background:url("assets/liria.jpg") center 34%/cover no-repeat;filter:blur(9px) brightness(.27) saturate(.8);transform:scale(1.08);z-index:0}
-.shade{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(22,13,22,.55),rgba(22,13,22,.76) 45%,rgba(16,9,16,.94)),radial-gradient(ellipse at 50% 12%,rgba(142,77,104,.26),transparent 55%)}
-.wrap{position:relative;z-index:2;width:min(100% - 30px,690px);margin:auto;padding:38px 0 28px;display:flex;flex-direction:column;align-items:center}
-.intro{text-align:center;margin-bottom:21px}
-.overline{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--gold);font-size:.58rem;letter-spacing:.27em;font-weight:500}
-.overline span{width:27px;height:1px;background:var(--gold);opacity:.8}
-.intro-note{margin:12px 0 0;color:#e9dce0;font-family:"Cormorant Garamond",serif;font-size:1.16rem;font-style:italic}
-.portrait-area{position:relative;margin:0 auto 23px;width:min(62vw,270px);aspect-ratio:4/5;padding:7px;border:1px solid rgba(221,190,143,.85);border-radius:48% 48% 8px 8px;background:rgba(255,255,255,.07);box-shadow:0 15px 55px rgba(0,0,0,.42),0 0 0 5px rgba(221,190,143,.07);animation:rise 1s ease both}
-.portrait-frame{width:100%;height:100%;overflow:hidden;border-radius:48% 48% 4px 4px;background:#33202c}
-.portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.photo-star{position:absolute;right:-15px;bottom:17px;color:var(--gold);font-size:2rem;text-shadow:0 2px 12px #000}
-.letter{width:100%;padding:clamp(25px,6vw,46px) clamp(22px,7vw,58px) 35px;border:1px solid rgba(221,190,143,.36);border-radius:4px;background:linear-gradient(145deg,rgba(49,27,41,.88),rgba(27,16,27,.91));box-shadow:0 22px 75px rgba(0,0,0,.34),inset 0 0 45px rgba(255,255,255,.018);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);animation:rise 1.15s .12s ease both}
-.kicker{text-align:center;color:var(--gold);font-size:.59rem;letter-spacing:.3em;margin:0 0 8px}
-h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;text-align:center;font-size:clamp(2.8rem,10vw,4.65rem);line-height:.98;letter-spacing:-.035em;margin:0;color:#fff4ed}
-h1 span{color:var(--rose)}
-.ornament{display:flex;align-items:center;justify-content:center;gap:13px;color:var(--rose);font-size:1.1rem;margin:19px 0 25px}
-.ornament i{width:36px;height:1px;background:var(--gold);opacity:.7}
-.copy p{font-size:clamp(.96rem,2.5vw,1.04rem);font-weight:300;line-height:1.9;letter-spacing:.008em;text-align:left;color:#f2e8e6;margin:0 0 25px}
-.copy p+p{margin-top:27px}
-.copy p:last-child{margin-bottom:0}
-.heart{color:var(--rose);font-size:1.1rem}
-.signoff{display:flex;justify-content:center;align-items:center;gap:13px;margin-top:33px;color:var(--rose);font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-style:italic}
-.sign-line{width:34px;height:1px;background:var(--gold);opacity:.75}
-footer{text-align:center;margin-top:23px;color:rgba(255,239,229,.66);font-size:.53rem;letter-spacing:.19em;line-height:1.8}
-.spark{position:fixed;z-index:2;color:rgba(226,192,145,.65);pointer-events:none}
-.spark-one{top:15%;left:8%;font-size:1.3rem}.spark-two{right:8%;top:36%;font-size:1.7rem}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@media(min-width:700px){.wrap{padding-top:48px}.portrait-area{width:230px;margin-bottom:27px}.letter{padding:43px 62px}.copy p{text-align:justify}}
-@media(max-width:420px){.wrap{width:calc(100% - 22px);padding-top:27px}.portrait-area{width:58vw;margin-bottom:20px}.letter{padding:27px 21px 30px}.copy p{line-height:1.78;margin-bottom:21px}.copy p+p{margin-top:23px}.spark-one{left:4%;top:11%}.spark-two{right:4%;top:29%}}
-@media(prefers-reduced-motion:reduce){.letter,.portrait-area{animation:none}}
+:root{--cream:#fff7fb;--soft:#f4dce8;--gold:#e3c18b;--rose:#ff9fc8}
+html{min-height:100%;background:#1b1019}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:"DM Sans",sans-serif;background:#1b1019;overflow-x:hidden}
+.background{position:fixed;inset:-20px;background:url("assets/liria.jpg") center 35%/cover no-repeat;filter:blur(10px) brightness(.25) saturate(.8);transform:scale(1.06);z-index:0}
+.overlay{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(24,13,22,.58),rgba(24,13,22,.83) 48%,rgba(18,10,17,.96)),radial-gradient(ellipse at 50% 15%,rgba(225,91,151,.30),transparent 58%)}
+.page{position:relative;z-index:2;width:calc(100% - 32px);max-width:680px;margin:0 auto;padding:30px 0 28px;display:flex;flex-direction:column;align-items:stretch}
+.intro{text-align:center;margin:0 auto 22px;width:100%}
+.eyebrow{display:flex;justify-content:center;align-items:center;gap:11px;color:var(--gold);font-size:.62rem;letter-spacing:.23em}
+.eyebrow span{height:1px;width:24px;background:var(--gold)}
+.intro p{font-family:"Cormorant Garamond",serif;font-style:italic;color:#eadde0;font-size:1.12rem;margin:10px 0 0}
+.photo-wrap{width:min(76vw,310px);max-width:100%;margin:0 auto 26px;position:relative;flex:0 0 auto}
+.photo-frame{padding:7px;border:1px solid rgba(215,183,126,.85);border-radius:170px 170px 5px 5px;background:rgba(255,255,255,.07);box-shadow:0 16px 55px rgba(0,0,0,.42),0 0 0 5px rgba(215,183,126,.08)}
+.photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:165px 165px 2px 2px}
+.photo-caption{text-align:center;margin-top:11px;color:var(--rose);font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-style:italic;letter-spacing:.04em}
+.photo-caption span{color:var(--gold);font-style:normal}
+.letter{display:block;width:100%;min-width:0;align-self:stretch;padding:clamp(25px,6vw,46px) clamp(21px,6vw,55px) 34px;border:1px solid rgba(215,183,126,.42);border-radius:5px;background:linear-gradient(145deg,rgba(78,29,57,.93),rgba(38,15,34,.95));box-shadow:0 22px 70px rgba(0,0,0,.38),inset 0 0 40px rgba(255,255,255,.02);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tiny-label{text-align:center;color:var(--gold);font-size:.59rem;letter-spacing:.27em;margin-bottom:10px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.6rem,9vw,4.2rem);line-height:.98;font-weight:500;letter-spacing:-.035em;text-align:center;margin:0;color:#fff6ef}
+h1 em{color:var(--rose);font-weight:500}
+.divider{display:flex;align-items:center;justify-content:center;gap:13px;color:var(--rose);margin:19px 0 25px}
+.divider span{height:1px;width:38px;background:var(--gold);opacity:.75}
+.message p{font-size:clamp(.98rem,2.5vw,1.06rem);font-weight:300;line-height:1.85;letter-spacing:.005em;color:#f3e9e7;text-align:left;margin:0 0 25px}
+.message p+p{margin-top:26px}
+.message p:last-child{margin-bottom:0}
+.heart{color:var(--rose)}
+.signature{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:32px;color:var(--rose);font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-style:italic}
+.signature span{width:30px;height:1px;background:var(--gold);opacity:.8}
+footer{text-align:center;color:rgba(255,240,230,.65);font-size:.55rem;letter-spacing:.16em;line-height:1.8;margin-top:22px}
+@media(min-width:700px){.page{padding-top:42px}.photo-wrap{width:260px;margin-bottom:30px}.message p{text-align:justify}}
+@media(max-width:480px){.page{width:calc(100% - 26px);padding:25px 0 22px}.photo-wrap{width:min(72vw,285px);margin-bottom:22px}.letter{padding:27px 21px 30px}.message p{font-size:1rem;line-height:1.78;margin-bottom:21px}.message p+p{margin-top:23px}.intro{margin-bottom:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+/* Chuva delicada de corações */
+.heart-rain{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.falling-heart{position:absolute;top:-35px;color:#ff9fc8;opacity:0;
+  text-shadow:0 2px 12px rgba(255,105,165,.35);
+  animation:heart-fall linear forwards;will-change:transform,opacity}
+@keyframes heart-fall{
+  0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}
+  10%{opacity:.78}
+  85%{opacity:.62}
+  100%{transform:translate3d(var(--drift),110vh,0) rotate(320deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.falling-heart{display:none}}
