@@ -1,30 +1,23 @@
 (() => {
-  const music = document.getElementById("birthdayMusic");
-  if (!music) return;
+  const audio = document.getElementById("birthdayMusic");
+  if (!audio) return;
+  audio.volume = 0.72;
 
-  music.volume = 0.75;
-
-  const startMusic = () => {
-    const playAttempt = music.play();
-    if (playAttempt && typeof playAttempt.catch === "function") {
-      playAttempt.catch(() => {
-        // Os navegadores podem bloquear áudio automático.
-        // A música será tentada novamente no primeiro toque/clique/tecla,
-        // sem mostrar qualquer botão ou controlo na página.
-      });
-    }
+  const attemptPlay = () => {
+    const result = audio.play();
+    if (result && typeof result.catch === "function") result.catch(() => {});
   };
 
-  window.addEventListener("load", startMusic, { once: true });
+  window.addEventListener("load", attemptPlay, { once: true });
 
-  const unlockMusic = () => {
-    startMusic();
-    window.removeEventListener("pointerdown", unlockMusic);
-    window.removeEventListener("touchstart", unlockMusic);
-    window.removeEventListener("keydown", unlockMusic);
+  // Sem botão visível: tenta iniciar quando a pessoa interagir com a página.
+  const unlock = () => {
+    attemptPlay();
+    window.removeEventListener("pointerdown", unlock);
+    window.removeEventListener("touchstart", unlock);
+    window.removeEventListener("keydown", unlock);
   };
-
-  window.addEventListener("pointerdown", unlockMusic, { once: true });
-  window.addEventListener("touchstart", unlockMusic, { once: true, passive: true });
-  window.addEventListener("keydown", unlockMusic, { once: true });
+  window.addEventListener("pointerdown", unlock, { once: true });
+  window.addEventListener("touchstart", unlock, { once: true, passive: true });
+  window.addEventListener("keydown", unlock, { once: true });
 })();

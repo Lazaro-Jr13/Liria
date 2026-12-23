@@ -1,17 +1,21 @@
-FICHEIROS DA PÁGINA DE ANIVERSÁRIO DA LIRIA
+PÁGINA DE ANIVERSÁRIO DA LIRIA
 
-1. Coloque o ficheiro de música MP3 legalmente obtido na pasta principal, ao lado de index.html.
-2. Renomeie o ficheiro exatamente para: birthday.mp3
-3. A estrutura deve ficar assim:
+A fotografia já está incluída em assets/liria.jpg e aparece duas vezes:
+- em destaque, acima da carta;
+- desfocada no fundo.
 
-liria_aniversario/
+Para adicionar a música:
+1. Obtenha o MP3 de "In Da Club" – 50 Cent por uma fonte autorizada.
+2. Renomeie o ficheiro para birthday.mp3.
+3. Coloque birthday.mp3 ao lado de index.html.
+
+Estrutura:
+Liria-Aniversario-Deluxe/
   index.html
   style.css
   script.js
-  birthday.mp3
+  birthday.mp3  (adicionado por si)
   assets/
     liria.jpg
 
-4. Abra index.html para testar ou envie todos os ficheiros para o mesmo repositório GitHub.
-
-Nota: o HTML tenta iniciar a música automaticamente. Chrome, Safari e outros navegadores podem bloquear áudio com som até ao primeiro toque/clique do visitante. Não existe botão de música na página; o primeiro toque em qualquer parte do ecrã tenta iniciar a reprodução.
+Publique a pasta toda no GitHub Pages. A reprodução automática com som pode ser bloqueada pelo navegador; nesse caso, o script tenta iniciar a música no primeiro toque em qualquer parte da página, sem mostrar botões.
