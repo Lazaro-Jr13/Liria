@@ -17,21 +17,32 @@
     window.setInterval(makeHeart, 850);
   }
 
+  // A música começa na primeira interação, respeitando o bloqueio de autoplay dos telemóveis.
   const audio = document.getElementById("birthdayMusic");
   if (!audio) return;
+
   audio.volume = 0.72;
-  const play = () => {
-    const attempt = audio.play();
-    if (attempt && attempt.catch) attempt.catch(() => {});
+  let musicStarted = false;
+
+  const startMusic = () => {
+    if (musicStarted) return;
+
+    const playback = audio.play();
+    if (playback && typeof playback.then === "function") {
+      playback.then(() => {
+        musicStarted = true;
+        document.removeEventListener("pointerdown", startMusic, true);
+        document.removeEventListener("touchend", startMusic, true);
+        document.removeEventListener("click", startMusic, true);
+        document.removeEventListener("keydown", startMusic, true);
+      }).catch(() => {
+        // Mantém os ouvintes activos para tentar novamente no próximo toque.
+      });
+    }
   };
-  window.addEventListener("load", play, {once:true});
-  const unlock = () => {
-    play();
-    window.removeEventListener("pointerdown", unlock);
-    window.removeEventListener("touchstart", unlock);
-    window.removeEventListener("keydown", unlock);
-  };
-  window.addEventListener("pointerdown", unlock, {once:true});
-  window.addEventListener("touchstart", unlock, {once:true,passive:true});
-  window.addEventListener("keydown", unlock, {once:true});
+
+  document.addEventListener("pointerdown", startMusic, true);
+  document.addEventListener("touchend", startMusic, {capture: true, passive: true});
+  document.addEventListener("click", startMusic, true);
+  document.addEventListener("keydown", startMusic, true);
 })();
