@@ -2,8 +2,9 @@
 :root{--cream:#fff7fb;--soft:#f4dce8;--gold:#e3c18b;--rose:#ff9fc8}
 html{min-height:100%;background:#1b1019}
 body{margin:0;min-height:100vh;color:var(--cream);font-family:"DM Sans",sans-serif;background:#1b1019;overflow-x:hidden}
-.background{position:fixed;inset:-20px;background:url("assets/liria.jpg") center 35%/cover no-repeat;filter:blur(10px) brightness(.25) saturate(.8);transform:scale(1.06);z-index:0}
-.overlay{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(24,13,22,.58),rgba(24,13,22,.83) 48%,rgba(18,10,17,.96)),radial-gradient(ellipse at 50% 15%,rgba(225,91,151,.30),transparent 58%)}
+.background{position:fixed;inset:-28px;background:url("assets/liria.jpg") center 35%/cover no-repeat;filter:blur(5px) brightness(.38) saturate(1.05);transform:scale(1.08);z-index:0;animation:photo-breathe 28s ease-in-out infinite alternate;will-change:transform,filter}
+.overlay{position:fixed;inset:0;z-index:1;background:linear-gradient(180deg,rgba(24,13,22,.38),rgba(24,13,22,.72) 48%,rgba(18,10,17,.91)),radial-gradient(ellipse at 50% 12%,rgba(225,91,151,.34),transparent 58%);pointer-events:none}
+.overlay:before,.overlay:after{content:"";position:absolute;width:42vw;height:42vw;max-width:520px;max-height:520px;border-radius:50%;filter:blur(65px);opacity:.16;animation:glow-drift 16s ease-in-out infinite alternate}.overlay:before{background:#e96da6;top:5%;left:-18%}.overlay:after{background:#d6a6c8;right:-20%;bottom:8%;animation-delay:-8s}
 .page{position:relative;z-index:2;width:calc(100% - 32px);max-width:680px;margin:0 auto;padding:30px 0 28px;display:flex;flex-direction:column;align-items:stretch}
 .intro{text-align:center;margin:0 auto 22px;width:100%}
 .eyebrow{display:flex;justify-content:center;align-items:center;gap:11px;color:var(--gold);font-size:.62rem;letter-spacing:.23em}
@@ -44,3 +45,13 @@ footer{text-align:center;color:rgba(255,240,230,.65);font-size:.55rem;letter-spa
   100%{transform:translate3d(var(--drift),110vh,0) rotate(320deg);opacity:0}
 }
 @media(prefers-reduced-motion:reduce){.falling-heart{display:none}}
+
+/* Movimento suave no fundo fotográfico e brilhos delicados */
+@keyframes photo-breathe{0%{transform:scale(1.08) translate3d(-.5%,0,0);filter:blur(5px) brightness(.36) saturate(.95)}100%{transform:scale(1.17) translate3d(.7%,-.5%,0);filter:blur(7px) brightness(.43) saturate(1.12)}}
+@keyframes glow-drift{0%{transform:translate3d(0,0,0) scale(.88)}100%{transform:translate3d(12vw,8vh,0) scale(1.18)}}
+.sparkle-layer{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none}
+.sparkle{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe8f1;box-shadow:0 0 9px 2px rgba(255,190,220,.7);opacity:0;animation:twinkle var(--duration,5s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}45%,60%{opacity:.8;transform:scale(1.5)}}
+.photo-frame{animation:photo-float 7s ease-in-out infinite}
+@keyframes photo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.background,.overlay:before,.overlay:after,.photo-frame,.sparkle{animation:none!important}}
