@@ -17,6 +17,23 @@
     window.setInterval(makeHeart, 850);
   }
 
+  // Pequenos pontos de luz a cintilar discretamente no fundo.
+  const sparkleLayer = document.createElement("div");
+  sparkleLayer.className = "sparkle-layer";
+  sparkleLayer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(sparkleLayer);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (let i = 0; i < 34; i++) {
+      const sparkle = document.createElement("span");
+      sparkle.className = "sparkle";
+      sparkle.style.left = (Math.random() * 100) + "vw";
+      sparkle.style.top = (Math.random() * 100) + "vh";
+      sparkle.style.setProperty("--duration", (3.5 + Math.random() * 5) + "s");
+      sparkle.style.setProperty("--delay", (-Math.random() * 8) + "s");
+      sparkleLayer.appendChild(sparkle);
+    }
+  }
+
   // A música começa na primeira interação, respeitando o bloqueio de autoplay dos telemóveis.
   const audio = document.getElementById("birthdayMusic");
   if (!audio) return;
